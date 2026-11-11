@@ -13,7 +13,7 @@ const movieController = {
 
   async show(req: Request, res: Response, next: NextFunction) {
     try {
-      const { id } = req.params;
+      const id = req.params.id as string;
       res.status(200).json(await movieService.findById(id));
     } catch (error) {
       next(error);
@@ -34,7 +34,7 @@ const movieController = {
 
   async destroy(req: Request, res: Response, next: NextFunction) {
     try {
-      const { id } = req.params;
+      const id = req.params.id as string;
       res.status(200).json(await movieService.delete(id));
     } catch (error) {
       next(error);
@@ -43,7 +43,7 @@ const movieController = {
 
   async update(req: Request, res: Response, next: NextFunction) {
     try {
-      const { id } = req.params;
+      const id = req.params.id as string;
       res.status(200).json(await movieService.update(id, req.body));
     } catch (error) {
       next(error);
@@ -52,7 +52,7 @@ const movieController = {
 
   async qualify(req: Request, res: Response, next: NextFunction) {
     try {
-      const { id } = req.params;
+      const id = req.params.id as string;
       res
         .status(200)
         .json(await movieService.qualify(id, req.body.qualification));
